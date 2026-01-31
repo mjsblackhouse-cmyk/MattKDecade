@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Matt Kimball — Next Decade Canvas</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --panel:#0f1722;
+      --card:#101c2a;
+      --card2:#0f2133;
+      --text:#e9eef5;
+      --muted:#a9b6c6;
+      --line:rgba(255,255,255,.08);
+      --accent:#6ee7ff;
+      --accent2:#a78bfa;
+      --good:#34d399;
+      --warn:#fbbf24;
+      --bad:#fb7185;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(110,231,255,.12), transparent 55%),
+        radial-gradient(900px 700px at 90% 15%, rgba(167,139,250,.10), transparent 50%),
+        radial-gradient(900px 900px at 55% 95%, rgba(52,211,153,.08), transparent 55%),
+        var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .wrap{max-width:1200px;margin:0 auto;padding:28px 18px 80px}
+    header{
+      display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;
+      padding:18px 18px 14px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .title h1{margin:0;font-size:22px;letter-spacing:.2px}
+    .title p{margin:6px 0 0;color:var(--muted);max-width:70ch;line-height:1.45}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .chip{
+      padding:6px 10px;border-radius:999px;border:1px solid var(--line);
+      background:rgba(255,255,255,.03);color:var(--muted);font-size:12px
+    }
+    .nav{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end
+    }
+    .btn{
+      cursor:pointer;
+      padding:9px 12px;border-radius:12px;border:1px solid var(--line);
+      background:rgba(255,255,255,.03);color:var(--text);font-weight:600;font-size:13px;
+      transition:transform .05s ease, background .2s ease, border .2s ease;
+    }
+    .btn:hover{background:rgba(255,255,255,.06)}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{border-color:rgba(110,231,255,.35);background:rgba(110,231,255,.10)}
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+    }
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr} }
+    .card{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 16px;
+      display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+      border-bottom:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+    }
+    .hd h2{margin:0;font-size:15px}
+    .hd .sub{margin:4px 0 0;color:var(--muted);font-size:12.5px;line-height:1.35}
+    .body{padding:14px 16px}
+    .two{
+      display:grid;grid-template-columns:1fr 1fr;gap:12px
+    }
+    @media (max-width: 620px){ .two{grid-template-columns:1fr} }
+    .kpi{
+      padding:12px;border-radius:14px;border:1px solid var(--line);
+      background:rgba(16,28,42,.65);
+    }
+    .kpi b{display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+    .kpi span{display:block;margin-top:6px;font-size:14px;line-height:1.35}
+    .list{margin:0;padding-left:18px;color:var(--text);line-height:1.45}
+    .list li{margin:7px 0}
+    .muted{color:var(--muted)}
+    .rule{
+      height:1px;background:var(--line);margin:12px 0
+    }
+    .criteria{
+      display:grid;grid-template-columns: 1fr 120px;gap:10px;align-items:center;
+      padding:10px;border-radius:14px;border:1px solid var(--line);background:rgba(16,28,42,.5);
+      margin-bottom:10px
+    }
+    .criteria label{font-weight:700;font-size:13px}
+    .score{
+      display:flex;gap:6px;justify-content:flex-end;flex-wrap:nowrap
+    }
+    .pill{
+      width:30px;height:30px;border-radius:10px;border:1px solid var(--line);
+      display:grid;place-items:center;font-weight:800;font-size:12px;
+      background:rgba(255,255,255,.03);
+      cursor:pointer;
+      user-select:none;
+    }
+    .pill.on{border-color:rgba(110,231,255,.45);background:rgba(110,231,255,.14)}
+    .pill.good.on{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.14)}
+    .pill.warn.on{border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.14)}
+    .pill.bad.on{border-color:rgba(251,113,133,.55);background:rgba(251,113,133,.14)}
+    details{
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:rgba(16,28,42,.45);
+      padding:12px 12px;
+      margin:10px 0;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      list-style:none;
+      display:flex;gap:10px;align-items:center;justify-content:space-between;
+    }
+    summary::-webkit-details-marker{display:none}
+    .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{
+      font-size:12px;
+      padding:5px 9px;border-radius:999px;border:1px solid var(--line);
+      color:var(--muted);
+      background:rgba(255,255,255,.03)
+    }
+    .tag.good{border-color:rgba(52,211,153,.35);color:#bdf7df}
+    .tag.warn{border-color:rgba(251,191,36,.35);color:#ffe7ad}
+    .tag.bad{border-color:rgba(251,113,133,.35);color:#ffc1cd}
+    textarea{
+      width:100%;
+      min-height:110px;
+      resize:vertical;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.25);
+      color:var(--text);
+      padding:10px 12px;
+      outline:none;
+      line-height:1.45;
+    }
+    .foot{
+      margin-top:14px;
+      display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;
+      color:var(--muted);font-size:12px
+    }
+    .print-note{opacity:.9}
+    @media print{
+      body{background:#fff;color:#000}
+      .btn, .nav, .print-note{display:none !important}
+      header, .card, details, .kpi{box-shadow:none !important}
+      header, .card, details, .kpi, textarea{border-color:#ccc !important}
+      .wrap{max-width:none;padding:0}
+      .card{break-inside:avoid}
+      details{break-inside:avoid}
+      textarea{background:#fff;color:#000}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Matt Kimball — Next Decade Canvas</h1>
+        <p>
+          A practical, Perth-anchored decade design built around a durable human legacy:
+          create a repeatable blueprint that improves outcomes for people and communities,
+          while staying “tied to the doing” and protecting family milestones.
+        </p>
+        <div class="chips">
+          <div class="chip">Anchor: Perth</div>
+          <div class="chip">Theme: Human impact at scale</div>
+          <div class="chip">Mode: Blueprint + replication</div>
+          <div class="chip">Guardrail: Stretch, not distress</div>
+        </div>
+      </div>
+      <div class="nav">
+        <button class="btn" onclick="window.print()">Print / PDF</button>
+        <button class="btn primary" onclick="resetScores()">Reset scores</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Left column -->
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>North Star</h2>
+            <div class="sub">What “a good decade” is trying to produce.</div>
+          </div>
+        </div>
+        <div class="body two">
+          <div class="kpi">
+            <b>Decade statement</b>
+            <span>
+              Build a Perth-based global platform that delivers measurable human outcomes in the mining/remote-work ecosystem,
+              by embedding a blueprint that scales without me.
+            </span>
+          </div>
+          <div class="kpi">
+            <b>Signature legacy (choose one)</b>
+            <span>
+              ☐ Women’s Safety & Belonging Blueprint<br/>
+              ☐ FIFO–Community Human Systems Blueprint<br/>
+              ☐ Other: ____________________________
+            </span>
+          </div>
+
+          <div class="kpi">
+            <b>Non-negotiables</b>
+            <ul class="list">
+              <li>Perth remains the true base (not “in theory”).</li>
+              <li>I stay tied to delivery and outcomes, not just narrative.</li>
+              <li>Family milestones are actively protected.</li>
+              <li>Stress is dosed: stretch without distress.</li>
+            </ul>
+          </div>
+
+          <div class="kpi">
+            <b>The seduction risk</b>
+            <span class="muted">
+              “Monster projects” (e.g., big integrations) that generate adrenaline/status, but predictably cost presence and the decade I actually want.
+            </span>
+            <div class="rule"></div>
+            <b>Rule</b>
+            <span>
+              I only say yes if it is <u>heroically good</u> against the criteria below.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right column -->
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>Decision criteria (score any option)</h2>
+            <div class="sub">Click a score 1–5 for each criterion. Use this to avoid “interesting options” drift.</div>
+          </div>
+        </div>
+        <div class="body" id="criteria">
+          <!-- Criteria rows injected by JS -->
+        </div>
+      </section>
+
+      <!-- Scenarios -->
+      <section class="card" style="grid-column:1/-1">
+        <div class="hd">
+          <div>
+            <h2>Five scenarios — fleshed out</h2>
+            <div class="sub">Open each scenario, then score it using the criteria panel. Add notes you can bring to the next session.</div>
+          </div>
+        </div>
+        <div class="body">
+          <details open>
+            <summary>
+              <span>1) Transform & Evolve at Rio (Perth-based, narrower span, deeper impact)</span>
+              <span class="muted">Best-fit “platform” scenario</span>
+            </summary>
+            <div class="tagrow">
+              <span class="tag good">Perth anchor</span>
+              <span class="tag good">Tied to doing</span>
+              <span class="tag good">Blueprint</span>
+              <span class="tag warn">Role ambiguity risk</span>
+            </div>
+            <p class="muted">
+              Redefine the role so 60–70% is core remit; 30–40% is a signature transformation with explicit resourcing, time-boxing,
+              and measurable outcomes.
+            </p>
+            <ul class="list">
+              <li><b>Blueprint theme (example):</b> Women’s Safety & Belonging operating system (replicable across product groups).</li>
+              <li><b>Blueprint theme (example):</b> FIFO–Community Human Systems model (family connection, belonging, service pathways, safety).</li>
+              <li><b>Guardrails:</b> charter, funding, quarterly measures, travel ceiling, “family red lines”.</li>
+            </ul>
+            <label class="muted"><b>Notes / reactions</b></label>
+            <textarea placeholder="What energises me? What concerns me? What must be true?"></textarea>
+          </details>
+
+          <details>
+            <summary>
+              <span>2) Sequential Transformations (new challenge every 2–3 years inside Rio)</span>
+              <span class="muted">Build → embed → replicate</span>
+            </summary>
+            <div class="tagrow">
+              <span class="tag good">Blueprint</span>
+              <span class="tag warn">Novelty/avoidance risk</span>
+              <span class="tag warn">Family stability risk</span>
+            </div>
+            <p class="muted">
+              Every 2–3 years, take a new transformation problem and leave behind an embedded blueprint that scales without you.
+            </p>
+            <ul class="list">
+              <li><b>Best when:</b> each move is in service of the same “human legacy” theme.</li>
+              <li><b>Risk:</b> becomes disguised avoidance via novelty; travel/tempo creeps upward.</li>
+              <li><b>Guardrails:</b> only choose transformations that score high on Perth + family + “tied to doing”.</li>
+            </ul>
+            <label class="muted"><b>Notes / reactions</b></label>
+            <textarea placeholder="What energises me? What concerns me? What must be true?"></textarea>
+          </details>
+
+          <details>
+            <summary>
+              <span>3) Portfolio Career (Perth pillars + one serious build)</span>
+              <span class="muted">Business + sport + arts + tech/human build</span>
+            </summary>
+            <div class="tagrow">
+              <span class="tag good">Perth anchor</span>
+              <span class="tag good">Variety</span>
+              <span class="tag warn">Diffusion risk</span>
+              <span class="tag warn">Control trade-off</span>
+            </div>
+            <p class="muted">
+              A deliberate portfolio across 3–4 pillars, anchored by one serious build (50–60% of time) that is human+tech and outcome-driven.
+            </p>
+            <ul class="list">
+              <li><b>Rule:</b> one core build + 2–3 roles (max). Anything else is noise.</li>
+              <li><b>Risk:</b> “portfolio busyness” replaces meaningful delivery.</li>
+              <li><b>Guardrails:</b> annual pruning, time budgets, impact measures.</li>
+            </ul>
+            <label class="muted"><b>Notes / reactions</b></label>
+            <textarea placeholder="What energises me? What concerns me? What must be true?"></textarea>
+          </details>
+
+          <details>
+            <summary>
+              <span>4) External CHRO (major organisation)</span>
+              <span class="muted">Only if Perth + mandate + delivery</span>
+            </summary>
+            <div class="tagrow">
+              <span class="tag warn">Perth feasibility</span>
+              <span class="tag good">Tied to doing (if real mandate)</span>
+              <span class="tag warn">Fire-fighting risk</span>
+            </div>
+            <p class="muted">
+              A CHRO move works only if it strengthens Perth anchoring, gives real delivery authority, and allows a signature blueprint program (not just BAU HR).
+            </p>
+            <ul class="list">
+              <li><b>Test questions:</b> Is Perth truly possible? What is the mandate? What resources? What outcomes?</li>
+              <li><b>Risk:</b> status + perpetual urgency displaces the decade design.</li>
+            </ul>
+            <label class="muted"><b>Notes / reactions</b></label>
+            <textarea placeholder="What energises me? What concerns me? What must be true?"></textarea>
+          </details>
+
+          <details>
+            <summary>
+              <span>5) Industry Leadership (Perth as global mining ecosystem hub)</span>
+              <span class="muted">Ecosystem building with delivery authority</span>
+            </summary>
+            <div class="tagrow">
+              <span class="tag good">Perth anchor</span>
+              <span class="tag good">Legacy</span>
+              <span class="tag warn">Drift-from-doing risk</span>
+            </div>
+            <p class="muted">
+              Build (or help build) the ecosystem: universities, startups, capital, digital capability, identity/storytelling, and long-horizon governance.
+            </p>
+            <ul class="list">
+              <li><b>Best when:</b> you have program ownership (funding + metrics), not just convening.</li>
+              <li><b>Risk:</b> external-facing influence without delivery.</li>
+            </ul>
+            <label class="muted"><b>Notes / reactions</b></label>
+            <textarea placeholder="What energises me? What concerns me? What must be true?"></textarea>
+          </details>
+        </div>
+      </section>
+
+      <!-- Plan -->
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>90-day plan</h2>
+            <div class="sub">Small moves that create clarity and optionality without over-committing.</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="kpi">
+            <b>Three conversations</b>
+            <ul class="list">
+              <li>Rio priorities: “What would you fund hard if someone could deliver it?”</li>
+              <li>Trusted colleague: “What’s the unvarnished truth about staying / moving / timing?”</li>
+              <li>Ellen: “What must be protected at all costs over the next 5 years?”</li>
+            </ul>
+          </div>
+          <div class="rule"></div>
+          <div class="kpi">
+            <b>Choose one signature theme</b>
+            <span class="muted">Pick one, write a one-page charter: goal, measures, resourcing, guardrails.</span>
+          </div>
+          <div class="rule"></div>
+          <div class="kpi">
+            <b>Stretch without distress — guardrails</b>
+            <ul class="list">
+              <li>Travel ceiling: _______ days/month</li>
+              <li>Family red lines (non-negotiable dates): __________________</li>
+              <li>Early warning signs of distress: _________________________</li>
+              <li>Recovery disciplines (weekly): ___________________________</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notes -->
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>The question I avoid</h2>
+            <div class="sub">Answering this is the real work of the decade.</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="kpi">
+            <b>If no one was looking…</b>
+            <span class="muted">What would I choose to build over the next decade, and why?</span>
+            <div class="rule"></div>
+            <textarea placeholder="Write as if this will never be shown to anyone."></textarea>
+          </div>
+
+          <div class="foot">
+            <div class="print-note">Tip: Print to PDF after you fill in notes and scores.</div>
+            <div>Last updated: <span id="stamp"></span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+<script>
+  const criteria = [
+    { key:"perth", label:"Perth anchor (true in practice)", hint:"Base remains Perth; travel is bounded." },
+    { key:"doing", label:"Tied to doing (delivery + outcomes)", hint:"Real accountability, not just external-facing influence." },
+    { key:"blueprint", label:"Legacy blueprint (scales without me)", hint:"Embedded systems, maturity models, replication." },
+    { key:"human", label:"Human impact at scale", hint:"Material outcomes for people/communities." },
+    { key:"stretch", label:"Stretch dose-control", hint:"Productive challenge without distress/heroics." },
+    { key:"family", label:"Family milestones protected", hint:"Presence is actively designed in." }
+  ];
+
+  const state = { scores:{} };
+
+  function el(tag, attrs={}, children=[]){
+    const node = document.createElement(tag);
+    Object.entries(attrs).forEach(([k,v])=>{
+      if(k==="class") node.className = v;
+      else if(k==="html") node.innerHTML = v;
+      else node.setAttribute(k,v);
+    });
+    (Array.isArray(children)?children:[children]).forEach(ch=>{
+      if(typeof ch === "string") node.appendChild(document.createTextNode(ch));
+      else if(ch) node.appendChild(ch);
+    });
+    return node;
+  }
+
+  function renderCriteria(){
+    const root = document.getElementById("criteria");
+    root.innerHTML = "";
+    criteria.forEach(c=>{
+      const row = el("div",{class:"criteria"});
+      const left = el("div",{},[
+        el("label",{},c.label),
+        el("div",{class:"muted", style:"font-size:12px;margin-top:4px"},c.hint)
+      ]);
+      const score = el("div",{class:"score"});
+      [1,2,3,4,5].forEach(n=>{
+        const pill = el("div",{class:"pill", title:"Score "+n}, String(n));
+        pill.addEventListener("click",()=>setScore(c.key,n));
+        score.appendChild(pill);
+      });
+      row.appendChild(left);
+      row.appendChild(score);
+      root.appendChild(row);
+    });
+    syncUI();
+  }
+
+  function setScore(key, n){
+    state.scores[key] = n;
+    syncUI();
+  }
+
+  function syncUI(){
+    document.querySelectorAll(".criteria").forEach((row, idx)=>{
+      const key = criteria[idx].key;
+      const n = state.scores[key] || 0;
+      const pills = row.querySelectorAll(".pill");
+      pills.forEach((p,i)=>{
+        p.classList.remove("on","good","warn","bad");
+        if(i+1 === n){
+          p.classList.add("on");
+          if(n>=4) p.classList.add("good");
+          else if(n===3) p.classList.add("warn");
+          else p.classList.add("bad");
+        }
+      });
+    });
+  }
+
+  function resetScores(){
+    state.scores = {};
+    syncUI();
+  }
+
+  function stamp(){
+    const d = new Date();
+    const opts = { year:"numeric", month:"short", day:"2-digit" };
+    document.getElementById("stamp").textContent = d.toLocaleDateString("en-AU", opts);
+  }
+
+  renderCriteria();
+  stamp();
+</script>
+</body>
+</html>
